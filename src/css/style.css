@@ -1,0 +1,253 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 16px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #0e1a1c;
+    color: #e6e9ef;
+}
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 {
+    padding-left: 12px;
+    border-left: 6px solid #34d399;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+a {
+    color: #34d399;
+}
+
+/* користувач і вихід */
+nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+nav a,
+.button {
+    padding: 6px 16px;
+    background-color: #16282b;
+    border: 1px solid #25424a;
+    border-radius: 999px;
+    color: #e6e9ef;
+    text-decoration: none;
+}
+
+nav a:hover,
+.button:hover {
+    border-color: #34d399;
+}
+
+/* картка */
+.card {
+    margin-bottom: 20px;
+    padding: 20px 24px;
+    background-color: #16282b;
+    border: 1px solid #25424a;
+    border-radius: 12px;
+}
+
+/* вхід і реєстрація: вузька картка по центру */
+.auth {
+    max-width: 380px;
+    margin: 40px auto;
+    border-top: 4px solid #34d399;
+}
+
+/* загальні суми */
+.totals {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.totals .card {
+    border-top: 4px solid #34d399;
+}
+
+.totals span {
+    display: block;
+    color: #8aa3a6;
+}
+
+.totals strong {
+    font-size: 28px;
+    color: #34d399;
+}
+
+/* форма нової витрати в один рядок */
+.row {
+    display: grid;
+    grid-template-columns: 1fr 180px auto;
+    gap: 14px;
+    align-items: end;
+}
+
+.row input {
+    margin-bottom: 0;
+}
+
+/* список витрат */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    color: #8aa3a6;
+    font-weight: normal;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #25424a;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+.date {
+    color: #8aa3a6;
+}
+
+.name {
+    overflow-wrap: anywhere;
+}
+
+.price {
+    text-align: right;
+    white-space: nowrap;
+}
+
+td.price {
+    font-weight: bold;
+}
+
+/* форма */
+label {
+    display: block;
+    margin-bottom: 4px;
+    color: #8aa3a6;
+}
+
+input {
+    width: 100%;
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    background-color: #0e1a1c;
+    border: 1px solid #25424a;
+    border-radius: 6px;
+    color: #e6e9ef;
+    font: inherit;
+}
+
+input:focus {
+    outline: none;
+    border-color: #34d399;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+}
+
+button {
+    padding: 10px 22px;
+    background: linear-gradient(135deg, #34d399, #0ea5a4);
+    border: none;
+    border-radius: 999px;
+    color: #0e1a1c;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(1.1);
+}
+
+/* кнопки керування витратою */
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.button,
+.delete {
+    padding: 6px 16px;
+    font-size: 14px;
+}
+
+.delete {
+    background: #e63946;
+    color: #ffffff;
+}
+
+/* повідомлення про помилку */
+.error {
+    padding: 8px 12px;
+    background-color: #0e1a1c;
+    border-left: 4px solid #e63946;
+}
+
+footer {
+    margin-top: 24px;
+    border-top: 1px solid #25424a;
+    font-size: 14px;
+    color: #8aa3a6;
+}
+
+/* телефон */
+@media (max-width: 640px) {
+    header {
+        margin-bottom: 16px;
+    }
+
+    .totals,
+    .row {
+        grid-template-columns: 1fr;
+    }
+
+    .totals {
+        gap: 0;
+    }
+
+    tr {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid #25424a;
+    }
+
+    tr:first-child {
+        display: none;
+    }
+
+    td {
+        padding: 4px 0;
+        border: none;
+    }
+
+    .date,
+    .name {
+        width: 100%;
+    }
+}
