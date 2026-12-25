@@ -59,8 +59,8 @@ function expenseToLine($expense) {
 }
 
 // додавання витрати в кінець файлу
-function addExpense($login, $name, $price, ) {
-    $expense = ["id" => uniqid(), "date" => date("d.m.Y"), "type" => "Категорія", "name" => $name, "price" => (float) $price];
+function addExpense($login, $name, $price) {
+    $expense = ["id" => uniqid(), "date" => date("d.m.Y"), "name" => $name, "price" => (float) $price];
     file_put_contents("data/expenses_$login.txt", expenseToLine($expense), FILE_APPEND | LOCK_EX);
 }
 

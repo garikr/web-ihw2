@@ -86,7 +86,6 @@ $month = array_filter($expenses, fn($e) => substr($e["date"], 3) === date("m.Y")
                             <td class="date"><?= $expense["date"] ?></td>
                             <td class="name"><?= htmlspecialchars($expense["name"]) ?></td>
                             <td class="price"><?= money($expense["price"]) ?></td>
-                            <td><?= $expense["type"]?></td>
                             <td>
                                 <form method="post" action="delete.php" class="actions" onsubmit="return confirm('Видалити витрату?')">
                                     <a href="edit.php?id=<?= $expense["id"] ?>" class="button">Змінити</a>
